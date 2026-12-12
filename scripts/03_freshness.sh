@@ -20,6 +20,6 @@ T1=$(date +%s); echo "in the object table after $((T1 - T0)) s" | tee -a "${OUT}
 T2=$(date +%s); echo "merged into the index after $((T2 - T0)) s" | tee -a "${OUT}"
 
 while [[ $(q "SELECT COUNTIF(embedding.result IS NOT NULL) FROM \`${PROJECT_ID}.${DATASET}.assets\` WHERE uri = '${NEW}'") == "0" ]]; do
-  echo "$(( $(date +%s) - T0 )) s: merged, waiting for the embedding" | tee -a "${OUT}"; sleep 30
+  echo "$(( $(date +%s) - T0 )) s: merged, waiting for the background embedding" | tee -a "${OUT}"; sleep 30
 done
 T3=$(date +%s); echo "searchable (embedding present) after $((T3 - T0)) s" | tee -a "${OUT}"

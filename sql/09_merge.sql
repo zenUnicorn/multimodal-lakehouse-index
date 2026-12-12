@@ -1,6 +1,6 @@
 -- Sync the index with the object table. The key is URI plus generation: an overwritten
 -- file has a new generation, so its old row is deleted and a new row is inserted, and
--- BigQuery re-embeds the new row in the background. Deleted files are removed.
+-- BigQuery embeds the new row in the background. Deleted files are removed.
 MERGE `${PROJECT_ID}.${DATASET}.assets` T
 USING `${PROJECT_ID}.${DATASET}.asset_source` S
 ON T.uri = S.uri AND T.version = S.version

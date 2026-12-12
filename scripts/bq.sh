@@ -5,6 +5,7 @@
 set -uo pipefail
 source "$(dirname "$0")/../config.env"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "${ROOT}/captures"
 SQL=$(grep -v '^\s*--' "$1" | subst)
 { echo "-- $1"; echo "${SQL}"; echo; } > "${ROOT}/captures/$2.txt"
 bq query --project_id="${PROJECT_ID}" --location="${LOCATION}" --use_legacy_sql=false \

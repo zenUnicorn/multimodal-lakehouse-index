@@ -25,6 +25,8 @@ with `gemini-embedding-2`, and cross-modal search in SQL.
 
 - **Model limits.** Inputs follow the Gemini API limits for `gemini-embedding-2`: PNG or JPEG
   images, PDFs of up to 6 pages (one page per PDF here), MP3 or WAV audio of up to 180 seconds.
+- **Embedding size.** gemini-embedding-2 returns 3,072 dimensions. Setting a smaller size with
+  `model_params` was rejected at the time of writing, so the default is used.
 - **Access.** Never grant analysts `bigquery.objectRefs.read` on the connection. It lets them
   read any object the connection can reach, whatever the row access policies say.
 - **Cost.** Embeddings are billed through Vertex AI; filter billing on the `bigquery_ml_job`
