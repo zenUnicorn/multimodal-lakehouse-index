@@ -23,8 +23,9 @@ CREATE OR REPLACE TABLE `${PROJECT_ID}.${DATASET}.assets` AS
 SELECT * FROM `${PROJECT_ID}.${DATASET}.asset_source`;
 
 -- BigQuery generates and maintains the embedding in background jobs.
--- gemini-embedding-2 returns 3,072 dimensions; passing model_params to change that
--- was rejected at the time of writing, so the default is kept.
+-- gemini-embedding-2 returns 3,072 dimensions by default. Its size key is outputDimensionality
+-- (dimension is the multimodalembedding@001 key). In our run the generated column rejected
+-- model_params with either key, so no model_params is passed and the default is kept.
 ALTER TABLE `${PROJECT_ID}.${DATASET}.assets`
 ADD COLUMN embedding STRUCT<result ARRAY<FLOAT64>, status STRING>
 GENERATED ALWAYS AS (

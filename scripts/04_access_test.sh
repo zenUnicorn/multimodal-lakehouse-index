@@ -19,7 +19,7 @@ gcloud iam service-accounts add-iam-policy-binding "${ANALYST}" --project="${PRO
   --member="user:${ME}" --role="roles/iam.serviceAccountTokenCreator" --quiet > /dev/null
 
 "${ROOT}/scripts/bq.sh" "${ROOT}/sql/11_row_policies.sql" 15_row_policies
-sleep 60   # IAM and policy propagation
+sleep 180   # IAM and policy propagation (impersonation can take a few minutes)
 
 as_analyst() { CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT="${ANALYST}" "${ROOT}/scripts/bq.sh" "$@"; }
 echo "=== analyst, no ObjectRef permission ==="

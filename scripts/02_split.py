@@ -5,6 +5,8 @@ chunks/ with custom object metadata the object table can read:
   - calls/*.mp3    -> chunks/calls/<name>-s0000.mp3    170 s or less   position = start second
 
 Every chunk gets parent_uri (the original), position, and pii (copied from the original).
+Chunks with pii=true go under chunks/restricted/ instead, so a row access policy on the
+object table can filter them by path (a policy that reads custom metadata failed in testing).
 
     python3 scripts/02_split.py
 """
@@ -61,7 +63,8 @@ def split_calls(bucket, tmp):
         parts = sorted(p for p in os.listdir(tmp) if p.startswith(f"{stem}-part"))
         for i, part in enumerate(parts):
             start = i * CLIP_SECONDS
-            upload(bucket, os.path.join(tmp, part), f"chunks/calls/{stem}-s{start:04d}.mp3",
+            prefix = "chunks/restricted/calls" if pii == "true" else "chunks/calls"
+            upload(bucket, os.path.join(tmp, part), f"{prefix}/{stem}-s{start:04d}.mp3",
                    "audio/mpeg",
                    {"parent_uri": f"gs://{BUCKET}/{src.name}", "position": str(start), "pii": pii})
         print(f"{src.name}: {len(parts)} clip(s), pii={pii}")

@@ -6,7 +6,7 @@ with `gemini-embedding-2`, and cross-modal search in SQL.
 
 | Path | What it does |
 |---|---|
-| `config.env` | Project, US multi-region, bucket, dataset, connection, embedding dimension |
+| `config.env` | Project, US multi-region, bucket, dataset, connection |
 | `scripts/00_setup.sh` | APIs, bucket with the Cymbal Pets sample images and manual, dataset, connection, IAM |
 | `scripts/01_make_calls.py` | Synthesizes six support calls with Cloud Text-to-Speech (no real customer audio) |
 | `scripts/02_split.py` | Splits the manual into pages and calls into clips of 170 s or less, with custom metadata |
@@ -25,8 +25,10 @@ with `gemini-embedding-2`, and cross-modal search in SQL.
 
 - **Model limits.** Inputs follow the Gemini API limits for `gemini-embedding-2`: PNG or JPEG
   images, PDFs of up to 6 pages (one page per PDF here), MP3 or WAV audio of up to 180 seconds.
-- **Embedding size.** gemini-embedding-2 returns 3,072 dimensions. Setting a smaller size with
-  `model_params` was rejected at the time of writing, so the default is used.
+- **Embedding size.** gemini-embedding-2 returns 3,072 dimensions by default, and this repo keeps
+  that size. The model's size key is `outputDimensionality` (`dimension` belongs to
+  multimodalembedding@001). In our run, the generated embedding column rejected `model_params` with
+  either key; a direct `AI.EMBED` call with `outputDimensionality` returned 768 dimensions.
 - **Access.** Never grant analysts `bigquery.objectRefs.read` on the connection. It lets them
   read any object the connection can reach, whatever the row access policies say.
 - **Cost.** Embeddings are billed through Vertex AI; filter billing on the `bigquery_ml_job`
